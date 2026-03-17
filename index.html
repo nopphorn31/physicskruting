@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แผนการจัดการเรียนรู้ดิจิทัล: วิวัฒนาการแบบจำลองอะตอม</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- MathJax -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- SweetAlert2 (Popup สวยๆ) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body { font-family: 'Sarabun', sans-serif; background-color: #f3f4f6; }
+        h1, h2, h3, h4, h5, h6, .font-prompt { font-family: 'Prompt', sans-serif; }
+        .math-display { overflow-x: auto; overflow-y: hidden; }
+    </style>
+</head>
+<body class="text-gray-800 pb-20">
+
+    <!-- Navbar -->
+    <nav class="bg-indigo-800 text-white p-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-atom text-2xl text-yellow-400"></i>
+                <div>
+                    <span class="font-bold text-lg font-prompt block leading-tight">Digital Lesson Plan</span>
+                    <span class="text-xs text-indigo-200">Active Learning & Technology Integration</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto max-w-5xl p-4 md:p-8 my-6 bg-white shadow-xl rounded-xl border border-gray-200">
+        
+        <!-- Header: School & Teacher Info -->
+        <header class="border-b-4 border-indigo-600 pb-6 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+                <div class="flex-1">
+                    <h5 class="text-indigo-600 font-bold uppercase tracking-wide text-sm mb-1">กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</h5>
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 font-prompt">โรงเรียนห้องสอนศึกษาในพระอุปถัมภ์ฯ</h1>
+                    <div class="mt-4 space-y-1">
+                        <h2 class="text-2xl font-bold text-gray-800">เรื่อง วิวัฒนาการแบบจำลองอะตอม</h2>
+                        <h3 class="text-lg text-gray-500 font-light">(Evolution of Atomic Models)</h3>
+                    </div>
+                </div>
+                
+                <div class="bg-indigo-50 p-5 rounded-xl border border-indigo-100 min-w-[280px] shadow-sm">
+                    <div class="flex items-center gap-3 mb-2 border-b border-indigo-200 pb-2">
+                        <div class="bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center"><i class="fa-solid fa-user-tie"></i></div>
+                        <div>
+                            <p class="text-xs text-gray-500">ครูผู้สอน</p>
+                            <p class="font-bold text-indigo-900">นายนพพร สมบูรณ์ชัย</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-sm text-gray-700">
+                        <p class="flex justify-between"><span><i class="fa-solid fa-book mr-2 text-indigo-400"></i>วิชา:</span> <span class="font-bold">ฟิสิกส์ 6 (ว33202)</span></p>
+                        <p class="flex justify-between"><span><i class="fa-solid fa-layer-group mr-2 text-indigo-400"></i>ชั้น:</span> <span class="font-bold">มัธยมศึกษาปีที่ 6</span></p>
+                        <p class="flex justify-between"><span><i class="fa-solid fa-calendar-alt mr-2 text-indigo-400"></i>ภาคเรียน:</span> <span class="font-bold">ภาคเรียนที่ 2</span></p>
+                        <p class="flex justify-between"><span><i class="fa-regular fa-clock mr-2 text-indigo-400"></i>เวลา:</span> <span class="font-bold">2 คาบ (100 นาที)</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Innovation Link & Download Button -->
+            <div class="mt-6 p-4 bg-gradient-to-r from-purple-600 to-indigo-700 rounded-lg text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="bg-white/20 p-3 rounded-full backdrop-blur-sm">
+                        <i class="fa-solid fa-mobile-screen-button text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg font-prompt">สื่อการสอนนวัตกรรม (Web Application)</h3>
+                        <p class="text-indigo-100 text-sm">AtomQuest: The Atomic Timeline Simulator</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                    <a href="#" class="bg-white/20 border border-white/50 text-white px-5 py-2 rounded-full font-bold hover:bg-white/30 transition shadow-md flex items-center justify-center text-sm backdrop-blur-sm whitespace-nowrap">
+                        <i class="fa-brands fa-google-drive mr-2"></i> ดาวน์โหลดแผนฯ
+                    </a>
+                    <a href="#" class="bg-white text-indigo-700 px-6 py-2 rounded-full font-bold hover:bg-indigo-50 transition shadow-md transform hover:scale-105 flex items-center justify-center whitespace-nowrap">
+                        <i class="fa-solid fa-rocket mr-2"></i> เปิดใช้งาน App
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column: Info & Standards -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Learning Outcomes -->
+                <div class="bg-orange-50 p-5 rounded-lg border-l-4 border-orange-500 shadow-sm">
+                    <h3 class="font-bold text-lg text-orange-800 mb-3 font-prompt">
+                        <i class="fa-solid fa-scroll mr-2"></i> ผลการเรียนรู้
+                    </h3>
+                    <p class="text-sm text-gray-700 leading-relaxed text-justify">
+                        "สืบค้นข้อมูล วิเคราะห์ และ<b>อธิบายวิวัฒนาการของแบบจำลองอะตอม</b>ตั้งแต่แบบจำลองของดอลตัน ทอมสัน รัทเทอร์ฟอร์ด โบร์ จนถึงกลุ่มหมอก พร้อมทั้ง<b>คำนวณระดับพลังงานของอิเล็กตรอนในอะตอมของไฮโดรเจนตามทฤษฎีของโบร์ได้</b>"
+                    </p>
+                </div>
+
+                <!-- Concept & Equations -->
+                <div class="bg-white p-5 rounded-lg border border-gray-200 shadow-sm">
+                    <h3 class="font-bold text-lg text-gray-800 mb-3 font-prompt flex items-center">
+                        <i class="fa-solid fa-square-root-variable text-purple-600 mr-2"></i> แนวคิดและสมการหลัก
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-3 rounded text-center border border-gray-200">
+                            <span class="text-xs text-gray-500 block mb-1">สมการพลังงานอะตอมไฮโดรเจน (Bohr)</span>
+                            <div class="math-display">$$E_n = -\frac{13.6}{n^2} \text{ eV}$$</div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded text-center border border-gray-200">
+                            <span class="text-xs text-gray-500 block mb-1">ความยาวคลื่นโฟตอนที่เปล่งออกมา</span>
+                            <div class="math-display text-xs">
+                                $$\Delta E = |E_f - E_i| = \frac{hc}{\lambda}$$
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Objectives -->
+                <div class="bg-blue-50 p-5 rounded-lg border border-blue-100">
+                    <h3 class="font-bold text-lg text-blue-900 mb-3 font-prompt">
+                        <i class="fa-solid fa-bullseye mr-2"></i> จุดประสงค์ (KPA)
+                    </h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex gap-2">
+                            <span class="badge bg-blue-200 text-blue-800 px-2 rounded font-bold flex-shrink-0">K</span>
+                            <span>นักเรียนสามารถเปรียบเทียบจุดเด่นและข้อจำกัดของแบบจำลองอะตอมในแต่ละยุคสมัยได้ถูกต้อง</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="badge bg-green-200 text-green-800 px-2 rounded font-bold flex-shrink-0">P</span>
+                            <span>นักเรียนสามารถคำนวณหาระดับพลังงานและความยาวคลื่นของโฟตอนจากการเปลี่ยนระดับพลังงานได้</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="badge bg-red-200 text-red-800 px-2 rounded font-bold flex-shrink-0">A</span>
+                            <span>นักเรียนมีความรับผิดชอบต่อหน้าที่ในกลุ่ม ยอมรับฟังความคิดเห็นผู้อื่น และมีความกระตือรือร้น</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Column: 5E Process -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl border border-gray-200 shadow-lg overflow-hidden">
+                    <div class="bg-gray-50 p-4 border-b border-gray-200 flex justify-between items-center">
+                        <h3 class="font-bold text-xl text-indigo-700 font-prompt">
+                            <i class="fa-solid fa-chalkboard-teacher mr-2"></i> กิจกรรมการเรียนรู้ (5E + STAD)
+                        </h3>
+                    </div>
+
+                    <div class="p-6 space-y-6">
+                        
+                        <!-- Step 1 -->
+                        <div class="relative pl-8 border-l-2 border-indigo-200">
+                            <div class="absolute -left-[17px] top-0 bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">1</div>
+                            <h4 class="font-bold text-gray-800 font-prompt text-lg">ขั้นสร้างความสนใจ (Engagement) <span class="text-xs bg-gray-200 px-2 py-1 rounded ml-2 text-gray-600">10 นาที</span></h4>
+                            <div class="mt-2 text-gray-600 text-sm space-y-2">
+                                <p>• <b>Stimulus:</b> ครูตั้งคำถามท้าทายความคิด "เรารู้ได้อย่างไรว่าข้างในอะตอมหน้าตาเป็นอย่างไร ทั้งๆ ที่เรามองไม่เห็นด้วยตาเปล่า?"</p>
+                                
+                                <div class="mt-3 mb-3">
+                                    <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-3">
+                                        <p class="text-sm font-bold text-indigo-800 mb-2"><i class="fa-solid fa-vr-cardboard mr-2"></i>สื่อประกอบ: PhET Simulation (Rutherford Scattering)</p>
+                                        <div class="relative w-full aspect-video rounded-lg overflow-hidden shadow-sm bg-black">
+                                            <iframe 
+                                                src="https://phet.colorado.edu/sims/html/rutherford-scattering/latest/rutherford-scattering_en.html" 
+                                                class="absolute top-0 left-0 w-full h-full border-0" 
+                                                allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                                allowfullscreen>
+                                            </iframe>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <p>• <b>Discussion:</b> ครูจำลองการยิงอนุภาคแอลฟาใส่แผ่นทองคำบาง แล้วถามว่า "ทำไมอนุภาคส่วนใหญ่ทะลุผ่านไปได้ แต่มีบางอนุภาคกระดอนกลับหลังอย่างแรง?"</p>
+                                <p>• <b>Onboarding:</b> นำนักเรียนเข้าสู่นวัตกรรม <b>AtomQuest</b> เพื่อเริ่มต้นภารกิจ "นักสืบอนุภาค"</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative pl-8 border-l-2 border-indigo-200">
+                            <div class="absolute -left-[17px] top-0 bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">2</div>
+                            <h4 class="font-bold text-gray-800 font-prompt text-lg">ขั้นสำรวจและค้นหา (Exploration) <span class="text-xs bg-gray-200 px-2 py-1 rounded ml-2 text-gray-600">25 นาที</span></h4>
+                            <div class="mt-2 text-gray-600 text-sm space-y-2">
+                                <span class="inline-block bg-pink-100 text-pink-700 text-xs px-2 py-1 rounded font-bold mb-1">[STAD Phase: Teams] กิจกรรม: Time Machine (เจาะเวลาหาอะตอม)</span>
+                                <p>• <b>Group Formation:</b> แบ่งกลุ่มนักเรียนกลุ่มละ 4 คน (คละเก่ง-กลาง-อ่อน) ตั้งชื่อกลุ่มตามอนุภาคมูลฐาน</p>
+                                <p>• <b>Mission:</b> นักเรียนล็อกอินเข้าเมนู <b>"Group Study"</b> ในแอป AtomQuest แต่ละกลุ่มจะได้รับ "ชิ้นส่วนคำใบ้ปริศนา" ที่แตกต่างกันเกี่ยวกับการทดลองของนักวิทยาศาสตร์ทั้ง 5 ยุค</p>
+                                <p>• <b>Collaboration:</b> สมาชิกในกลุ่มต้องช่วยกันเรียงลำดับวิวัฒนาการ ระบุจุดเด่น-จุดด้อย และคำนวณหาระดับพลังงาน (eV)</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Explanation -->
+                        <div class="relative pl-8 border-l-2 border-indigo-200">
+                            <div class="absolute -left-[17px] top-0 bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">3</div>
+                            <h4 class="font-bold text-gray-800 font-prompt text-lg">ขั้นอธิบายและลงข้อสรุป (Explanation) <span class="text-xs bg-gray-200 px-2 py-1 rounded ml-2 text-gray-600">25 นาที</span></h4>
+                            <div class="mt-2 text-gray-600 text-sm space-y-2">
+                                <span class="inline-block bg-pink-100 text-pink-700 text-xs px-2 py-1 rounded font-bold mb-1">[STAD Phase: Presentation]</span>
+                                <p>• <b>Debrief:</b> สุ่มตัวแทนกลุ่มออกมาอธิบายกระบวนการคิด เช่น "ทำไมทอมสันถึงหักล้างแนวคิดของดอลตัน?"</p>
+                                <p>• <b>Clarification:</b> ครูสรุปการคำนวณการเปลี่ยนระดับพลังงาน ($E_n$) พร้อมเน้นย้ำเรื่องเครื่องหมายลบที่แสดงถึงความผูกพัน</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="relative pl-8 border-l-2 border-indigo-200">
+                            <div class="absolute -left-[17px] top-0 bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">4</div>
+                            <h4 class="font-bold text-gray-800 font-prompt text-lg">ขั้นขยายความรู้ (Elaboration) <span class="text-xs bg-gray-200 px-2 py-1 rounded ml-2 text-gray-600">30 นาที</span></h4>
+                            <div class="mt-2 text-gray-600 text-sm space-y-2">
+                                <span class="inline-block bg-pink-100 text-pink-700 text-xs px-2 py-1 rounded font-bold mb-1">[STAD Phase: Quiz & Accountability] กิจกรรม: The Final Showdown</span>
+                                <p>• <b>Peer Tutoring (10 นาที):</b> ให้เวลาสมาชิกในกลุ่ม "ติวเข้ม" ให้กันและกัน</p>
+                                <p>• <b>Individual Test (20 นาที):</b> นักเรียนเข้าสู่เมนู <b>"Solo Quiz"</b> ระบบจะดึงข้อสอบแบบสุ่มรายบุคคล</p>
+                            </div>
+                        </div>
+
+                         <!-- Step 5 -->
+                         <div class="relative pl-8 border-l-2 border-indigo-200">
+                            <div class="absolute -left-[17px] top-0 bg-indigo-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">5</div>
+                            <h4 class="font-bold text-gray-800 font-prompt text-lg">ขั้นประเมินผล (Evaluation) <span class="text-xs bg-gray-200 px-2 py-1 rounded ml-2 text-gray-600">10 นาที</span></h4>
+                            <div class="mt-2 text-gray-600 text-sm space-y-2">
+                                <span class="inline-block bg-pink-100 text-pink-700 text-xs px-2 py-1 rounded font-bold mb-1">[STAD Phase: Recognition]</span>
+                                <p>• <b>Scoring Mechanism:</b> นวัตกรรมจะคำนวณ "คะแนนพัฒนาการ (Improvement Points)" จากคะแนนฐาน</p>
+                                <p>• <b>Team Bonus:</b> นำคะแนนพัฒนาการของสมาชิกทุกคนมารวมกันเป็นคะแนนกลุ่ม</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Post Lesson Reflection -->
+        <section class="mt-8 bg-white p-6 rounded-xl shadow-lg border-t-4 border-green-500 break-inside-avoid">
+            <h3 class="font-bold text-xl text-gray-800 mb-4 font-prompt flex items-center">
+                <i class="fa-solid fa-clipboard-check text-green-600 mr-2"></i> บันทึกหลังการจัดการเรียนรู้ (สำหรับครูผู้สอน)
+            </h3>
+            
+            <form id="reflectionForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Hidden Fields for Metadata -->
+                <input type="hidden" name="teacher" value="นายนพพร สมบูรณ์ชัย">
+                <input type="hidden" name="subject" value="ฟิสิกส์ 6 (ว33202)">
+                <input type="hidden" name="date" id="currentDate">
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-bold text-gray-700">1. ผลสัมฤทธิ์ทางการเรียน (จำนวน ผ่าน/ไม่ผ่าน)</label>
+                    <textarea name="result" id="result" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none h-32 resize-none" placeholder="เช่น นักเรียนผ่านเกณฑ์ 38 คน ไม่ผ่าน 2 คน..."></textarea>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-bold text-gray-700">2. ปัญหาและอุปสรรค</label>
+                    <textarea name="problems" id="problems" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none h-32 resize-none" placeholder="เช่น นักเรียนบางส่วนยังสับสนเรื่องการเปลี่ยนหน่วยพลังงาน..."></textarea>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-bold text-gray-700">3. ข้อเสนอแนะ / แนวทางแก้ไข</label>
+                    <textarea name="suggestions" id="suggestions" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none h-32 resize-none" placeholder="เช่น ทบทวนวิธีการแปลงหน่วยในคาบถัดไป..."></textarea>
+                </div>
+
+                <div class="space-y-2 flex flex-col justify-end">
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-sm text-gray-500 mb-2">
+                        <i class="fa-solid fa-info-circle mr-1"></i> ข้อมูลจะถูกส่งไปยัง Google Sheets <br><b>(Sheet: บันทึกหลังสอน)</b>
+                    </div>
+                    <button type="button" onclick="submitToSheet()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg shadow transition transform active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> บันทึกข้อมูลลง Sheet
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Section 2: Supervision Log -->
+        <section class="mt-8 bg-white p-6 rounded-xl shadow-lg border-t-4 border-purple-500 break-inside-avoid mb-6">
+            <h3 class="font-bold text-xl text-gray-800 mb-4 font-prompt flex items-center">
+                <i class="fa-solid fa-user-check text-purple-600 mr-2"></i> บันทึกและข้อเสนอแนะจากผู้นิเทศ (Supervision Log)
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Form Input Area -->
+                <div class="md:col-span-2 space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">ชื่อผู้นิเทศการสอน</label>
+                        <input type="text" id="supervisorName" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" placeholder="ระบุชื่อ-นามสกุล">
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">ตำแหน่ง</label>
+                            <input type="text" id="supervisorPosition" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" placeholder="เช่น ผู้อำนวยการ / หัวหน้ากลุ่มสาระฯ">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-1">วิทยฐานะ</label>
+                            <input type="text" id="supervisorLevel" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" placeholder="เช่น ชำนาญการพิเศษ / เชี่ยวชาญ">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-1">ข้อคิดเห็น / ข้อเสนอแนะเพิ่มเติม</label>
+                        <textarea id="supervisorComment" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none h-32 resize-none" placeholder="ระบุข้อเสนอแนะสำหรับการปรับปรุงแผนการสอน..."></textarea>
+                    </div>
+                    <button type="button" onclick="submitSupervision()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-6 rounded-lg shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-save"></i> บันทึกผลการนิเทศลง Sheet
+                    </button>
+                    <p class="text-xs text-gray-400 mt-2">*ข้อมูลจะถูกส่งและดึงมาจาก Google Sheets <b>(Sheet: การนิเทศ)</b></p>
+                </div>
+
+                <!-- Summary & Fetch Area -->
+                <div class="md:col-span-1 bg-purple-50 p-4 rounded-lg border border-purple-100 flex flex-col">
+                    <h4 class="font-bold text-purple-800 mb-2 border-b border-purple-200 pb-2 flex justify-between items-center">
+                        สรุปผลการนิเทศ
+                        <span id="syncStatus" class="text-[10px] text-green-600 bg-green-100 px-2 py-1 rounded hidden"><i class="fa-solid fa-circle-check"></i> ดึงข้อมูลสำเร็จ</span>
+                    </h4>
+                    <div id="supervisionSummaryArea" class="flex-1 overflow-y-auto max-h-60 text-sm text-gray-600 space-y-2 mb-4">
+                        <p class="text-gray-400 italic text-center mt-4"><i class="fa-solid fa-spinner fa-spin"></i> กำลังเชื่อมต่อฐานข้อมูล...</p>
+                    </div>
+                    <button type="button" onclick="fetchSupervisionSummary(true)" class="w-full bg-white text-purple-600 border border-purple-600 hover:bg-purple-100 font-bold py-2 rounded-lg transition text-sm">
+                        <i class="fa-solid fa-sync mr-1"></i> ดึงสรุปข้อมูลล่าสุด
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Script for Logic -->
+    <script>
+        // Set Current Date
+        document.getElementById('currentDate').value = new Date().toLocaleDateString('th-TH');
+
+        // URL ที่คุณระบุมาแบบตายตัว (Real Database URL)
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6Kw4Svgz9bDrRVyeIVC4mgHFijBmN02JVd3Jq5y4ML_uZ7JJUtRsQvu7tqu_FATmG/exec';
+
+        // --- Logic บันทึกหลังสอน ---
+        function submitToSheet() {
+            const result = document.getElementById('result').value;
+            const problems = document.getElementById('problems').value;
+            const suggestions = document.getElementById('suggestions').value;
+
+            if(!result && !problems && !suggestions) {
+                Swal.fire('แจ้งเตือน', 'กรุณากรอกข้อมูลอย่างน้อย 1 ช่อง', 'warning');
+                return;
+            }
+
+            Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+            const formData = new FormData();
+            formData.append('type', 'reflection');
+            formData.append('teacher', 'นายนพพร สมบูรณ์ชัย');
+            formData.append('subject', 'ฟิสิกส์ 6 (ว33202)');
+            formData.append('date', new Date().toLocaleDateString('th-TH'));
+            formData.append('result', result);
+            formData.append('problems', problems);
+            formData.append('suggestions', suggestions);
+
+            // mode: 'no-cors' ช่วยให้สามารถ POST ข้ามโดเมนไปยัง Google Script ได้อย่างราบรื่น
+            fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: formData, mode: 'no-cors' })
+            .then(() => {
+                Swal.fire('สำเร็จ', 'บันทึกหลังสอนลง Google Sheet เรียบร้อยแล้ว', 'success');
+                // เคลียร์ค่าในฟอร์มหลังบันทึกเสร็จ
+                document.getElementById('result').value = '';
+                document.getElementById('problems').value = '';
+                document.getElementById('suggestions').value = '';
+            })
+            .catch(err => Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อ Google Sheet ได้: ' + err, 'error'));
+        }
+
+        // --- Logic การนิเทศ ---
+        function submitSupervision() {
+            const name = document.getElementById('supervisorName').value;
+            const position = document.getElementById('supervisorPosition').value;
+            const level = document.getElementById('supervisorLevel').value;
+            const comment = document.getElementById('supervisorComment').value;
+
+            if(!name || !comment) {
+                Swal.fire('แจ้งเตือน', 'กรุณากรอกชื่อผู้นิเทศและข้อเสนอแนะ', 'warning');
+                return;
+            }
+
+            Swal.fire({ title: 'กำลังส่งข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+            const formData = new FormData();
+            formData.append('type', 'supervision');
+            formData.append('supervisor', name);
+            formData.append('position', position);
+            formData.append('level', level);
+            formData.append('comment', comment);
+            formData.append('date', new Date().toLocaleDateString('th-TH'));
+
+            fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: formData, mode: 'no-cors' })
+            .then(() => {
+                Swal.fire('สำเร็จ', 'บันทึกผลการนิเทศเรียบร้อยแล้ว', 'success');
+                
+                // เคลียร์ค่าในฟอร์ม
+                document.getElementById('supervisorName').value = '';
+                document.getElementById('supervisorPosition').value = '';
+                document.getElementById('supervisorLevel').value = '';
+                document.getElementById('supervisorComment').value = '';
+
+                // โหลดข้อมูลล่าสุดมาแสดงผลใหม่ทันที
+                setTimeout(() => { fetchSupervisionSummary(false); }, 1500);
+            })
+            .catch(err => Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อ Google Sheet ได้: ' + err, 'error'));
+        }
+
+        // --- Logic ดึงสรุปผลการนิเทศ ---
+        function fetchSupervisionSummary(showLoading = true) {
+            const area = document.getElementById('supervisionSummaryArea');
+            const syncStatus = document.getElementById('syncStatus');
+            syncStatus.classList.add('hidden');
+
+            const fetchData = () => {
+                fetch(GOOGLE_SCRIPT_URL, { method: 'GET', redirect: 'follow' })
+                    .then(response => {
+                        if (!response.ok) throw new Error('Network response was not ok');
+                        return response.json();
+                    })
+                    .then(data => {
+                        syncStatus.classList.remove('hidden'); // แสดงป้าย "ดึงข้อมูลสำเร็จ"
+                        
+                        if (data && data.length > 0) {
+                            area.innerHTML = ''; 
+                            data.forEach(item => {
+                                // แปลงวันที่ หากไม่ใช่วันที่ให้คงเดิม
+                                const dateStr = item.timestamp ? item.timestamp : new Date().toLocaleDateString('th-TH');
+                                let positionText = item.position ? item.position : '';
+                                let levelText = item.level ? item.level : '';
+                                let detailText = [positionText, levelText].filter(Boolean).join(' | ');
+
+                                area.innerHTML += `
+                                    <div class="bg-white p-3 rounded-lg border border-purple-100 shadow-sm text-sm mb-3 border-l-4 border-l-purple-500 hover:bg-purple-50 transition">
+                                        <div class="flex justify-between items-start mb-1">
+                                            <p class="font-bold text-purple-800">${item.supervisor}</p>
+                                            <span class="text-gray-400 text-[10px] bg-gray-100 px-2 py-0.5 rounded-full">${dateStr}</span>
+                                        </div>
+                                        ${detailText ? `<p class="text-xs text-purple-500 mb-2">${detailText}</p>` : ''}
+                                        <p class="text-gray-700 italic">"${item.comment}"</p>
+                                    </div>
+                                `;
+                            });
+                        } else {
+                            area.innerHTML = '<p class="text-gray-400 italic text-center mt-6">ยังไม่มีข้อมูลการนิเทศในฐานข้อมูล</p>';
+                        }
+                    })
+                    .catch(err => {
+                        // เปลี่ยนจากการใช้ console.error เป็นการใช้ console.warn 
+                        // เพื่อป้องกัน Error สีแดงเด้งขึ้นมากวนใจใน Canvas แผงควบคุม
+                        console.warn('บันทึกจากระบบ: ไม่สามารถดึงข้อมูลได้สำเร็จ อาจติดปัญหา CORS หรือการตั้งค่าสิทธิ์ Anyone', err.message);
+                        
+                        area.innerHTML = `
+                            <div class="bg-red-50 text-red-600 p-3 rounded-lg text-xs text-center border border-red-200 mt-4">
+                                <i class="fa-solid fa-triangle-exclamation mb-1 text-base"></i><br>
+                                เกิดข้อผิดพลาดในการเชื่อมต่อดึงข้อมูลจาก Sheet<br>
+                                <span class="text-[10px] text-red-400">โปรดตรวจสอบว่าได้ตั้งค่าการเข้าถึง Web App เป็น "ทุกคน" (Anyone) แล้วหรือไม่</span>
+                            </div>
+                        `;
+                    });
+            };
+
+            if(showLoading) {
+                Swal.fire({ 
+                    title: 'กำลังเชื่อมต่อฐานข้อมูล...', 
+                    text: 'ดึงข้อมูลจาก Google Sheet',
+                    timer: 1500, 
+                    didOpen: () => Swal.showLoading() 
+                }).then(() => {
+                    fetchData();
+                });
+            } else {
+                fetchData();
+            }
+        }
+
+        // ดึงข้อมูลสรุปผลอัตโนมัติเมื่อหน้าเว็บโหลดเสร็จ
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                fetchSupervisionSummary(false); // เรียกใช้โดยไม่แสดง popup รบกวน
+            }, 500);
+        });
+    </script>
+</body>
+</html>
