@@ -24,43 +24,43 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <style>
-        body { font-family: 'Sarabun', sans-serif; background-color: #f0fdf4; } /* เปลี่ยนพื้นหลังเป็นเขียวอ่อนมาก */
+        body { font-family: 'Sarabun', sans-serif; background-color: #f0fdf4; overflow-x: hidden; } /* เปลี่ยนพื้นหลังเป็นเขียวอ่อนมาก และกันแถบเลื่อนแนวนอน */
         h1, h2, h3, h4, h5, h6, .font-prompt { font-family: 'Prompt', sans-serif; }
-        .math-display { overflow-x: auto; overflow-y: hidden; }
+        .math-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-bottom: 4px; }
     </style>
 </head>
 <body class="text-gray-800 pb-20">
 
     <!-- Navbar -->
-    <nav class="bg-green-800 text-white p-4 shadow-md sticky top-0 z-50">
+    <nav class="bg-green-800 text-white p-3 md:p-4 shadow-md sticky top-0 z-50">
         <div class="container mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-atom text-2xl text-yellow-300"></i>
+            <div class="flex items-center gap-2 md:gap-3">
+                <i class="fa-solid fa-atom text-xl md:text-2xl text-yellow-300"></i>
                 <div>
-                    <span class="font-bold text-lg font-prompt block leading-tight">Digital Lesson Plan</span>
-                    <span class="text-xs text-green-200">Active Learning & Technology Integration</span>
+                    <span class="font-bold text-base md:text-lg font-prompt block leading-tight">Digital Lesson Plan</span>
+                    <span class="text-[10px] md:text-xs text-green-200">Active Learning & Technology Integration</span>
                 </div>
             </div>
         </div>
     </nav>
 
-    <div class="container mx-auto max-w-5xl p-4 md:p-8 my-6 bg-white shadow-xl rounded-xl border border-green-100">
+    <div class="container mx-auto max-w-5xl p-4 md:p-8 my-4 md:my-6 bg-white shadow-xl rounded-xl border border-green-100">
         
         <!-- Header: School & Teacher Info -->
-        <header class="border-b-4 border-green-600 pb-6 mb-8">
-            <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+        <header class="border-b-4 border-green-600 pb-4 md:pb-6 mb-6 md:mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-4 md:gap-6">
                 <div class="flex-1">
-                    <h5 class="text-green-600 font-bold uppercase tracking-wide text-sm mb-1">กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</h5>
-                    <h1 class="text-3xl md:text-4xl font-bold text-gray-900 font-prompt">โรงเรียนห้องสอนศึกษาในพระอุปถัมภ์ฯ</h1>
-                    <div class="mt-4 space-y-1">
-                        <h2 class="text-2xl font-bold text-gray-800">เรื่อง วิวัฒนาการแบบจำลองอะตอม</h2>
-                        <h3 class="text-lg text-gray-500 font-light">(Evolution of Atomic Models)</h3>
+                    <h5 class="text-green-600 font-bold uppercase tracking-wide text-xs md:text-sm mb-1">กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี</h5>
+                    <h1 class="text-2xl md:text-4xl font-bold text-gray-900 font-prompt">โรงเรียนห้องสอนศึกษาในพระอุปถัมภ์ฯ</h1>
+                    <div class="mt-3 md:mt-4 space-y-1">
+                        <h2 class="text-xl md:text-2xl font-bold text-gray-800">เรื่อง วิวัฒนาการแบบจำลองอะตอม</h2>
+                        <h3 class="text-base md:text-lg text-gray-500 font-light">(Evolution of Atomic Models)</h3>
                     </div>
                 </div>
                 
-                <div class="bg-green-50 p-5 rounded-xl border border-green-200 min-w-[280px] shadow-sm">
+                <div class="bg-green-50 p-4 md:p-5 rounded-xl border border-green-200 w-full md:w-auto md:min-w-[280px] shadow-sm">
                     <div class="flex items-center gap-3 mb-2 border-b border-green-200 pb-2">
-                        <div class="bg-green-600 text-white w-8 h-8 rounded-full flex items-center justify-center"><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="bg-green-600 text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-user-tie"></i></div>
                         <div>
                             <p class="text-xs text-gray-500">ครูผู้สอน</p>
                             <p class="font-bold text-green-900">นายนพพร สมบูรณ์ชัย</p>
@@ -77,21 +77,21 @@
 
             <!-- Innovation Link & Download Button -->
             <div class="mt-6 p-4 bg-gradient-to-r from-green-600 to-emerald-700 rounded-lg text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-4">
-                    <div class="bg-white/20 p-3 rounded-full backdrop-blur-sm">
-                        <i class="fa-solid fa-mobile-screen-button text-2xl"></i>
+                <div class="flex items-center gap-3 md:gap-4 w-full md:w-auto">
+                    <div class="bg-white/20 p-3 rounded-full backdrop-blur-sm flex-shrink-0">
+                        <i class="fa-solid fa-mobile-screen-button text-xl md:text-2xl"></i>
                     </div>
-                    <div>
-                        <h3 class="font-bold text-lg font-prompt">สื่อการสอนนวัตกรรม (Web Application)</h3>
-                        <p class="text-green-100 text-sm">AtomQuest: The Atomic Timeline Simulator</p>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-base md:text-lg font-prompt leading-tight md:leading-normal">สื่อการสอนนวัตกรรม (Web Application)</h3>
+                        <p class="text-green-100 text-xs md:text-sm mt-1 md:mt-0">AtomQuest: The Atomic Timeline Simulator</p>
                     </div>
                 </div>
                 
                 <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-                    <a href="#" class="bg-white/20 border border-white/50 text-white px-5 py-2 rounded-full font-bold hover:bg-white/30 transition shadow-md flex items-center justify-center text-sm backdrop-blur-sm whitespace-nowrap">
+                    <a href="https://drive.google.com/file/d/1WDcl3U_VMzDLxTJzslIe5iPcPKH9nCZk/view?usp=drive_link" target="_blank" class="bg-white/20 border border-white/50 text-white px-4 md:px-5 py-2.5 md:py-2 rounded-full font-bold hover:bg-white/30 transition shadow-md flex items-center justify-center text-sm backdrop-blur-sm text-center">
                         <i class="fa-brands fa-google-drive mr-2"></i> ดาวน์โหลดแผนฯ
                     </a>
-                    <a href="#" class="bg-white text-green-700 px-6 py-2 rounded-full font-bold hover:bg-green-50 transition shadow-md transform hover:scale-105 flex items-center justify-center whitespace-nowrap">
+                    <a href="https://nopphorn31.github.io/physicsExam19/" target="_blank" class="bg-white text-green-700 px-4 md:px-6 py-2.5 md:py-2 rounded-full font-bold hover:bg-green-50 transition shadow-md transform hover:scale-105 flex items-center justify-center text-sm text-center">
                         <i class="fa-solid fa-rocket mr-2"></i> เปิดใช้งาน App
                     </a>
                 </div>
@@ -119,13 +119,13 @@
                         <i class="fa-solid fa-square-root-variable text-emerald-600 mr-2"></i> แนวคิดและสมการหลัก
                     </h3>
                     <div class="space-y-4">
-                        <div class="bg-gray-50 p-3 rounded text-center border border-gray-200">
+                        <div class="bg-gray-50 p-3 rounded text-center border border-gray-200 overflow-hidden">
                             <span class="text-xs text-gray-500 block mb-1">สมการพลังงานอะตอมไฮโดรเจน (Bohr)</span>
-                            <div class="math-display">$$E_n = -\frac{13.6}{n^2} \text{ eV}$$</div>
+                            <div class="math-display w-full overflow-x-auto">$$E_n = -\frac{13.6}{n^2} \text{ eV}$$</div>
                         </div>
-                        <div class="bg-gray-50 p-3 rounded text-center border border-gray-200">
+                        <div class="bg-gray-50 p-3 rounded text-center border border-gray-200 overflow-hidden">
                             <span class="text-xs text-gray-500 block mb-1">ความยาวคลื่นโฟตอนที่เปล่งออกมา</span>
-                            <div class="math-display text-xs">
+                            <div class="math-display text-xs w-full overflow-x-auto">
                                 $$\Delta E = |E_f - E_i| = \frac{hc}{\lambda}$$
                             </div>
                         </div>
@@ -139,15 +139,15 @@
                     </h3>
                     <ul class="space-y-3 text-sm">
                         <li class="flex gap-2">
-                            <span class="badge bg-blue-200 text-blue-800 px-2 rounded font-bold flex-shrink-0">K</span>
+                            <span class="badge bg-blue-200 text-blue-800 px-2 rounded font-bold flex-shrink-0 self-start">K</span>
                             <span>นักเรียนสามารถเปรียบเทียบจุดเด่นและข้อจำกัดของแบบจำลองอะตอมในแต่ละยุคสมัยได้ถูกต้อง</span>
                         </li>
                         <li class="flex gap-2">
-                            <span class="badge bg-green-200 text-green-800 px-2 rounded font-bold flex-shrink-0">P</span>
+                            <span class="badge bg-green-200 text-green-800 px-2 rounded font-bold flex-shrink-0 self-start">P</span>
                             <span>นักเรียนสามารถคำนวณหาระดับพลังงานและความยาวคลื่นของโฟตอนจากการเปลี่ยนระดับพลังงานได้</span>
                         </li>
                         <li class="flex gap-2">
-                            <span class="badge bg-red-200 text-red-800 px-2 rounded font-bold flex-shrink-0">A</span>
+                            <span class="badge bg-red-200 text-red-800 px-2 rounded font-bold flex-shrink-0 self-start">A</span>
                             <span>นักเรียนมีความรับผิดชอบต่อหน้าที่ในกลุ่ม ยอมรับฟังความคิดเห็นผู้อื่น และมีความกระตือรือร้น</span>
                         </li>
                     </ul>
@@ -316,9 +316,9 @@
 
                 <!-- Summary & Fetch Area -->
                 <div class="md:col-span-1 bg-emerald-50 p-4 rounded-lg border border-emerald-100 flex flex-col">
-                    <h4 class="font-bold text-emerald-800 mb-2 border-b border-emerald-200 pb-2 flex justify-between items-center">
-                        สรุปผลการนิเทศ
-                        <span id="syncStatus" class="text-[10px] text-green-600 bg-green-100 px-2 py-1 rounded hidden"><i class="fa-solid fa-circle-check"></i> ดึงข้อมูลสำเร็จ</span>
+                    <h4 class="font-bold text-emerald-800 mb-2 border-b border-emerald-200 pb-2 flex justify-between items-center gap-2">
+                        <span>สรุปผลการนิเทศ</span>
+                        <span id="syncStatus" class="text-[10px] text-green-600 bg-green-100 px-2 py-1 rounded hidden flex-shrink-0"><i class="fa-solid fa-circle-check"></i> ดึงข้อมูลสำเร็จ</span>
                     </h4>
                     <div id="supervisionSummaryArea" class="flex-1 overflow-y-auto max-h-60 text-sm text-gray-600 space-y-2 mb-4">
                         <p class="text-gray-400 italic text-center mt-4"><i class="fa-solid fa-spinner fa-spin"></i> กำลังเชื่อมต่อฐานข้อมูล...</p>
